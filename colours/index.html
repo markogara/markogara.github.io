@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colour Combinations</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="A colour palette reference laid out like a Swiss specimen index: fifteen palettes as rows of tall colour strips on a concrete-grey, hairline-ruled grid, each with hex codes, text pairings and contrast ratios. Hover to widen a strip, click to copy a hex, fan a palette out like paint chips, or drag colours into a custom palette tray.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#E3E2DD;--ink:#161616;--mute:#6C6B66;--hair:#BDBCB6;--panel:#ECEBE7;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-color-scheme:dark){:root{--page:#141414;--ink:#E9E7E1;--mute:#8E8C86;--hair:#363634;--panel:#1C1C1B}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--page);color:var(--ink);font:400 14px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.01em}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{padding:0 clamp(20px,4vw,56px);max-width:1680px;margin:0 auto}
+header{padding-top:clamp(36px,7vw,88px);padding-bottom:36px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:end;border-bottom:1px solid var(--ink)}
+header h1{grid-column:1/9;font-weight:600;font-size:clamp(34px,6.9vw,114px);line-height:.9;letter-spacing:-.045em}
+.intro{grid-column:9/13;display:flex;flex-direction:column;gap:18px}
+.intro p{color:var(--mute);font-family:var(--mono);font-size:12px;line-height:1.6}
+.intro nav{display:flex;gap:18px;flex-wrap:wrap}
+.lnk{background:none;border:0;padding:0;font-family:var(--mono);font-size:12px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--hair);text-underline-offset:4px;cursor:pointer;transition:text-decoration-color .2s}
+.lnk:hover{text-decoration-color:var(--ink)}
+.stats{display:flex;gap:28px;font-family:var(--mono);font-size:12px}
+.stats b{display:block;font:600 28px/1 var(--sans);letter-spacing:-.03em;margin-bottom:4px}
+@media (max-width:860px){header{grid-template-columns:1fr}header h1,.intro{grid-column:1}}
+</style>
+<div class="wrap">
+<header>
+  <h1>Colour<br>Combinations</h1>
+  <div class="intro">
+    <div class="stats"><div><b id="nPal">–</b>palettes</div><div><b id="nCol">–</b>colours</div></div>
+    <p>Each strip is a background. <span style="color:var(--ink)">Aa</span> is its paired text colour; the second hex and ratio give that text's contrast on the strip. Click a strip to copy its hex. Drag strips into the tray.</p>
+    <nav><a class="lnk" href="#stacks">A Five-tone</a><a class="lnk" href="#trios">B Trios</a><a class="lnk" href="#duos">C Duos</a><a class="lnk" href="#systems">D Brand systems</a></nav>
+  </div>
+</header>
+</div>
+
+<style>
+section{padding-top:56px}
+.sh{display:flex;gap:14px;align-items:baseline;padding-bottom:14px}
+.sh .k{font:600 12px var(--mono);min-width:1.2em}
+.sh h2{font:600 22px/1.1 var(--sans);letter-spacing:-.02em}
+.sh .note{margin-left:auto;color:var(--mute);font-family:var(--mono);font-size:12px;text-align:right}
+@media (max-width:860px){.sh .note{display:none}}
+
+.row{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;padding:18px 0 26px;border-top:1px solid var(--hair);opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.row.in{opacity:1;transform:none}
+.lab{grid-column:1/4;display:flex;flex-direction:column;gap:6px;cursor:grab;min-width:0}
+.lab .idx{font:500 12px var(--mono);color:var(--mute)}
+.lab h3{font:600 20px/1.15 var(--sans);letter-spacing:-.02em}
+.lab .sub{font:400 12px var(--mono);color:var(--mute)}
+.lab .acts{display:flex;gap:16px;margin-top:auto;padding-top:14px}
+.strips{grid-column:4/13;display:flex;height:216px;min-width:0}
+.strip{position:relative;flex:1 1 0;min-width:0;padding:14px 14px 12px;display:flex;flex-direction:column;justify-content:space-between;cursor:copy;overflow:hidden;transition:flex-grow .6s var(--ease)}
+.strip:hover,.strip:focus-within{flex-grow:1.7}
+.strip .aa{font:600 clamp(30px,3vw,44px)/1 var(--sans);letter-spacing:-.03em}
+.strip .info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.strip .n{font:600 13px/1.25 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .p{white-space:nowrap;opacity:.78}
+.hex{background:none;border:0;padding:0;font:500 12px var(--mono);cursor:copy;text-align:left;justify-self:start;width:fit-content}
+.hex:hover{text-decoration:underline;text-underline-offset:3px}
+.add{position:absolute;right:10px;top:10px;width:24px;height:24px;border:1px solid currentColor;background:transparent;color:inherit;font:500 15px/1 var(--mono);cursor:pointer;opacity:0;transition:opacity .2s,background .2s,color .2s}
+.strip:hover .add,.strip .add:focus-visible{opacity:.9}
+.add:hover{background:currentColor}
+.add:hover::after{content:"";position:absolute;inset:0}
+@media (hover:none){.add{opacity:.7}}
+.strip[draggable]{-webkit-user-drag:element}
+.lab,.strip{user-select:none;-webkit-user-select:none}
+.hex{user-select:text}
+@media (max-width:860px){
+  .lab{grid-column:1/13;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .lab .acts{margin:0;padding:0;margin-left:auto}
+  .strips{grid-column:1/13;flex-direction:column;height:auto}
+  .strip{flex:none;height:84px;flex-direction:row;align-items:center;gap:14px;padding:10px 14px}
+  .strip:hover,.strip:focus-within{flex-grow:0}
+  .strip .aa{font-size:30px;min-width:56px}
+  .strip .info{flex:1}
+  .add{top:50%;margin-top:-12px;opacity:.7}
+}
+</style>
+<div class="wrap">
+  <section id="stacks">
+    <div class="sh"><span class="k">A</span><h2>Five-tone stacks</h2><span class="note">7 palettes · five colours each</span></div>
+    <div id="r-stacks"></div>
+  </section>
+  <section id="trios">
+    <div class="sh"><span class="k">B</span><h2>Trios</h2><span class="note">3 palettes · three colours each</span></div>
+    <div id="r-trios"></div>
+  </section>
+  <section id="duos">
+    <div class="sh"><span class="k">C</span><h2>Duos</h2><span class="note">5 pairings · each colour sets type on the other</span></div>
+    <div id="r-duos"></div>
+  </section>
+  <section id="systems">
+    <div class="sh"><span class="k">D</span><h2>Brand systems</h2><span class="note">3 identities · background and text pairs</span></div>
+    <div id="r-systems"></div>
+  </section>
+</div>
+
+<style>
+footer{margin-top:72px;border-top:1px solid var(--ink);padding:18px 0 140px;color:var(--mute);font:400 12px/1.6 var(--mono)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);background:var(--ink);color:var(--page);padding:8px 14px;font:500 12px var(--mono);opacity:0;transition:.25s var(--ease);pointer-events:none;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.tray{position:fixed;right:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);z-index:15;width:296px;background:var(--panel);border:1px solid var(--ink);transition:transform .35s var(--ease),background .2s}
+body.dragging .tray{transform:translateY(-6px)}
+.tray.over{background:var(--page);outline:2px solid var(--ink);outline-offset:3px}
+.tray-h{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;cursor:pointer;user-select:none;font:600 13px var(--sans)}
+.tray-h small{font:400 12px var(--mono);color:var(--mute);margin-left:8px}
+.tray-h .chev{font:400 12px var(--mono);color:var(--mute);transition:transform .3s}
+.tray.min .tray-h .chev{transform:rotate(180deg)}
+.tray-b{max-height:46vh;overflow:auto;border-top:1px solid var(--hair)}
+.tray.min .tray-b,.tray.min .tray-f{display:none}
+.tray.min .tray-h{border-bottom:0}
+.tray-empty{padding:14px 12px 16px;color:var(--mute);font:400 12px/1.6 var(--mono)}
+.slot{display:flex;align-items:center;gap:10px;height:44px;padding:0 6px 0 12px;animation:slotIn .5s var(--ease)}
+.slot .nm{font:600 13px var(--sans);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .x{background:none;border:0;color:inherit;opacity:.6;cursor:pointer;font:400 16px var(--mono);width:26px;height:26px}
+.slot .x:hover{opacity:1}
+@keyframes slotIn{from{transform:translateX(24px);opacity:0}}
+.tray-f{display:flex;gap:16px;padding:10px 12px;border-top:1px solid var(--hair)}
+.tray-f .lnk:last-child{margin-left:auto}
+@media (max-width:700px){.tray{left:12px;right:12px;bottom:12px;width:auto}}
+
+.fan-wrap{position:fixed;inset:0;z-index:30;background:color-mix(in srgb,var(--page) 72%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s}
+.fan-wrap.on{opacity:1;pointer-events:auto}
+.fan-head{position:absolute;top:clamp(20px,4vw,40px);left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.fan-head b{font:600 clamp(22px,3vw,34px)/1 var(--sans);letter-spacing:-.03em}
+.fan-head small{font:400 12px var(--mono);color:var(--mute);text-align:right}
+.fan{position:absolute;inset:0}
+.chip{position:absolute;border:0;border-radius:3px;padding:16px;display:flex;flex-direction:column;justify-content:flex-start;gap:6px;text-align:left;cursor:copy;transform-origin:50% 100%;transform:rotate(0deg) scale(.9);opacity:0;box-shadow:0 10px 30px rgba(0,0,0,.22);transition:transform .8s cubic-bezier(.34,1.35,.64,1),opacity .25s,box-shadow .25s}
+.chip .aa{font:600 38px/1 var(--sans);letter-spacing:-.03em;margin-bottom:6px}
+.chip .nm{font:600 15px/1.15 var(--sans)}
+.chip .mono{opacity:.85}
+.chip.out{transform:rotate(var(--a)) translateY(0);opacity:1}
+.chip.out:hover,.chip.out:focus-visible{transform:rotate(var(--a)) translateY(-34px);box-shadow:0 24px 44px rgba(0,0,0,.32);transition-delay:0s!important;outline:none}
+.chip.pop{animation:pop .35s ease}
+@keyframes pop{50%{filter:brightness(1.12)}}
+</style>
+<div class="wrap"><footer>Sources: anonymous five-tone palette cards; trio cards by Marco Pérez; duo cards by @346eur (2026); La Compagnie des Animaux (Graphéine), BCA (This® Studio), Finom (Border zero).</footer></div>
+
+<aside class="tray" id="tray" aria-label="Custom palette">
+  <div class="tray-h" id="trayH"><div><b>Custom palette</b><small id="trayN"></small></div><span class="chev">▾</span></div>
+  <div class="tray-b" id="trayB"></div>
+  <div class="tray-f"><button class="lnk" id="trayFan">Fan</button><button class="lnk" id="trayCss">Copy CSS</button><button class="lnk" id="trayClr">Clear</button></div>
+</aside>
+<div class="fan-wrap" id="fanWrap" aria-hidden="true">
+  <div class="fan" id="fan"></div>
+  <div class="fan-head"><b id="fanTitle"></b><small>Click a chip to copy its hex · arrows to move · Esc to close</small></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const STACKS=[
+ {name:"Retro Sunset",c:[["Burnt Peach","#E07A5F","#F2CC8F"],["Apricot Cream","#F2CC8F","#81B29A"],["Muted Teal","#81B29A","#F4F1DE"],["Eggshell","#F4F1DE","#3D405B"],["Twilight Indigo","#3D405B","#E07A5F"]]},
+ {name:"Mahogany",c:[["Rich Mahogany","#4C1413","#EA6B7E"],["Bubblegum Pink","#EA6B7E","#EBB3C0"],["Soft Blossom","#EBB3C0","#FAF1E8"],["Linen","#FAF1E8","#EBB3C0"],["Graphite","#2E2E2E","#EA6B7E"]]},
+ {name:"Forest Clay",c:[["Black Forest","#283618","#606C38"],["Olive Leaf","#606C38","#DDA15E"],["Sunlit Clay","#DDA15E","#FEFAE0"],["Cornsilk","#FEFAE0","#BC6C25"],["Copperwood","#BC6C25","#283618"]]},
+ {name:"Coral Pop",c:[["Vibrant Coral","#FF5E5B","#D8D8D8"],["Dust Grey","#D8D8D8","#00CECB"],["Strong Cyan","#00CECB","#FFFFEA"],["Ivory","#FFFFEA","#FFED66"],["Banana Cream","#FFED66","#FF5E5B"]]},
+ {name:"Bark & Rose",c:[["Brown Bark","#744C29","#ECC7AA"],["Desert Sand","#ECC7AA","#FDA18C"],["Sweet Salmon","#FDA18C","#F6F5E1"],["Beige","#F6F5E1","#FBC4BF"],["Cotton Rose","#FBC4BF","#744C29"]]},
+ {name:"Dusk & Peach",c:[["Dusk Blue","#3D5A80","#98C1D9"],["Powder Blue","#98C1D9","#EE6C4D"],["Burnt Peach","#EE6C4D","#E0FBFC"],["Light Cyan","#E0FBFC","#293241"],["Jet Black","#293241","#3D5A80"]]},
+ {name:"Paprika & Carbon",c:[["Burnt Paprika","#E66A32","#FF8C42"],["Saffron Fire","#FF8C42","#FFD9A0"],["Sand Nougat","#FFD9A0","#C2C4C3"],["Brick Rust","#C2C4C3","#2B2B2B"],["Carbon","#2B2B2B","#E66A32"]]}
+];
+const DUOS=[
+ [["Fuchsia Plum","#BB528A"],["Lavender Blush","#F6E3E5"]],
+ [["Cherry Blossom","#F9A8BB"],["Soft Linen","#F5F1E6"]],
+ [["Burgundy","#90202C"],["Antique White","#F7E6D2"]],
+ [["Blush","#E36887"],["Morning Butter","#F3D98F"]],
+ [["French Blue","#213F95"],["Lavender Blush","#F6E3E5"]]
+];
+const TRIOS=[
+ {name:"Sand & Watermelon",c:[["Soft Sand","#F0E5DB","#1E1E1E"],["Mocha Green","#474329","#FFFFFF"],["Watermelon Pink","#FC75B4","#FFFFFF"]]},
+ {name:"Egyptian & Scarlet",c:[["Egyptian Blue","#03203D","#FFFFFF"],["Stone Blue","#639CC5","#FFFFFF"],["Scarlet Red","#EB2F33","#FFFFFF"]]},
+ {name:"Flamingo & Electric",c:[["Flamingo Pink","#FAC7E1","#1E1E1E"],["Plum Pink","#A5467C","#FFFFFF"],["Electric Blue","#004AFD","#FFFFFF"]]}
+];
+const SYSTEMS=[
+ {name:"La Compagnie des Animaux",by:"Graphéine",p:[["#0069FF","#182444","Electric Blue"],["#52033A","#F4A3D4","Aubergine"],["#F6A3D1","#006AFF","Candy Pink"]]},
+ {name:"BCA",by:"This® Studio",p:[["#FFA72D","#000000","Marigold"],["#ADB3B6","#000000","Concrete Grey"],["#272223","#FFFFFF","Soot"]]},
+ {name:"Finom",by:"Border zero",p:[["#FE4CBC","#282828","Hot Magenta"],["#020000","#FE4CBC","Ink Black"],["#ECEFF0","#282828","Cloud White"]]}
+];
+
+// one flat list of rows: {id, sec, name, sub, c:[[name,bg,fg]]}
+const ROWS=[
+  ...STACKS.map((p,i)=>({id:"s"+i,sec:"stacks",name:p.name,sub:p.c.length+" colours",c:p.c})),
+  ...TRIOS.map((p,i)=>({id:"t"+i,sec:"trios",name:p.name,sub:"by Marco Pérez",c:p.c})),
+  ...DUOS.map(([a,b],i)=>({id:"d"+i,sec:"duos",name:a[0]+" / "+b[0],sub:"Duo",c:[[a[0],a[1],b[1]],[b[0],b[1],a[1]]]})),
+  ...SYSTEMS.map((s,i)=>({id:"b"+i,sec:"systems",name:s.name,sub:"by "+s.by,c:s.p.map(([bg,fg,n])=>[n,bg,fg])}))
+];
+const ROWBY=Object.fromEntries(ROWS.map(r=>[r.id,r]));
+
+function lum(h){const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:Math.pow((c+.055)/1.055,2.4));return .2126*v[0]+.7152*v[1]+.0722*v[2]}
+function cr(a,b){const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+const crTxt=(bg,fg)=>cr(bg,fg).toFixed(1)+":1";
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const enc=s=>s.replace(/"/g,"&quot;");
+const hexBtn=h=>`<button class="hex" data-copy="${h}">${h}</button>`;
+const cssVars=(prefix,list)=>":root {\n"+list.map(([n,h])=>`  --${prefix}-${slug(n)}: ${h};`).join("\n")+"\n}";
+const uniqBg=c=>[...new Map(c.map(([n,h])=>[h,[n,h]])).values()];
+
+const strip=([n,bg,fg])=>`<div class="strip" draggable="true" data-n="${n}" data-bg="${bg}" data-fg="${fg}" data-copy="${bg}" style="background:${bg};color:${fg}">
+    <button class="add" data-add title="Add to custom palette" aria-label="Add ${n} to custom palette">+</button>
+    <div class="aa" aria-hidden="true">Aa</div>
+    <div class="info"><div class="n">${n}</div>${hexBtn(bg)}<div class="p mono" title="Text ${fg} on ${bg}">${fg} · ${crTxt(bg,fg)}</div></div>
+  </div>`;
+
+const rowHTML=(r,i)=>`<article class="row" data-row="${r.id}">
+  <div class="lab" draggable="true" data-lab="${r.id}" title="Drag to add the whole palette to your custom palette">
+    <span class="idx">${String(i+1).padStart(2,"0")}</span><h3>${r.name}</h3><span class="sub">${r.sub}</span>
+    <div class="acts"><button class="lnk" data-fan>Fan</button><button class="lnk" data-copy="${enc(cssVars(slug(r.name),uniqBg(r.c)))}" data-label="Copied CSS variables">Copy CSS</button></div>
+  </div>
+  <div class="strips">${r.c.map(strip).join("")}</div>
+</article>`;
+
+let idx=0;
+["stacks","trios","duos","systems"].forEach(sec=>{
+  document.getElementById("r-"+sec).innerHTML=ROWS.filter(r=>r.sec===sec).map(r=>rowHTML(r,idx++)).join("");
+});
+document.getElementById("nPal").textContent=ROWS.length;
+document.getElementById("nCol").textContent=ROWS.reduce((n,r)=>n+r.c.length,0);
+
+let toastT;
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("on"),1400)}
+async function copyText(t,label){try{await navigator.clipboard.writeText(t);toast(label||"Copied "+t)}catch(_){toast("Copy blocked — select the text instead")}}
+
+// reveal rows on scroll
+const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12}):null;
+document.querySelectorAll(".row").forEach(r=>io?io.observe(r):r.classList.add("in"));
+
+// ---- fan deck
+const FANS={};ROWS.forEach(r=>FANS[r.id]={t:r.name,c:r.c});
+const wrap=document.getElementById("fanWrap"),fan=document.getElementById("fan");
+function openFan(id,anchor){
+  const f=FANS[id];if(!f||!f.c.length)return;
+  document.getElementById("fanTitle").textContent=f.t;
+  const n=f.c.length,spread=Math.min(84,22*(n-1)),step=n>1?spread/(n-1):0;
+  const r=anchor.getBoundingClientRect(),W=innerWidth,H=innerHeight;
+  const h=Math.max(220,Math.min(420,H-170)),w=Math.round(Math.min(170,Math.max(104,h*.4)));
+  const reach=h*Math.sin(spread/2*Math.PI/180)+w/2+16;
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const px=cl(r.left+r.width/2,reach,W-reach),py=cl(r.bottom-12,h+110,H-56);
+  const geo=`left:${px-w/2}px;top:${py-h}px;width:${w}px;height:${h}px;`;
+  fan.innerHTML=f.c.map(([nm,bg,fg],i)=>`<button class="chip" data-copy="${bg}" style="${geo}background:${bg};color:${fg};--a:${(-spread/2+i*step).toFixed(1)}deg;z-index:${i+1};transition-delay:${i*60}ms">
+    <span class="aa">Aa</span><span class="nm">${nm}</span><span class="mono">${bg}</span><span class="mono">${fg} · ${crTxt(bg,fg)}</span></button>`).join("");
+  wrap.classList.add("on");wrap.setAttribute("aria-hidden","false");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>fan.querySelectorAll(".chip").forEach(c=>c.classList.add("out"))));
+  setTimeout(()=>fan.querySelectorAll(".chip").forEach(c=>c.style.transitionDelay="0ms"),n*60+800);
+  const first=fan.querySelector(".chip");first&&first.focus({preventScroll:true});
+}
+function closeFan(){
+  [...fan.querySelectorAll(".chip")].reverse().forEach((c,i)=>{c.style.transitionDelay=i*40+"ms";c.classList.remove("out")});
+  wrap.classList.remove("on");wrap.setAttribute("aria-hidden","true");
+}
+
+// ---- clicks
+document.addEventListener("click",e=>{
+  const chip=e.target.closest(".chip");
+  if(chip){chip.classList.remove("pop");void chip.offsetWidth;chip.classList.add("pop");copyText(chip.dataset.copy);return}
+  if(wrap.classList.contains("on")){closeFan();return}
+  const add=e.target.closest("[data-add]");
+  if(add){const s=add.closest(".strip");addCustom([[s.dataset.n,s.dataset.bg,s.dataset.fg]]);return}
+  const fb=e.target.closest("[data-fan]");
+  if(fb){const row=fb.closest(".row");openFan(row.dataset.row,row.querySelector(".strips"));return}
+  const cp=e.target.closest("[data-copy]");
+  if(cp&&!cp.classList.contains("strip")){copyText(cp.dataset.copy,cp.dataset.label);return}
+  const st=e.target.closest(".strip");
+  if(st&&!e.target.closest(".hex"))copyText(st.dataset.copy);
+});
+document.addEventListener("keydown",e=>{
+  if(!wrap.classList.contains("on"))return;
+  if(e.key==="Escape")closeFan();
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+    const cs=[...fan.querySelectorAll(".chip")],i=cs.indexOf(document.activeElement);
+    const j=Math.max(0,Math.min(cs.length-1,(i<0?0:i)+(e.key==="ArrowRight"?1:-1)));cs[j].focus();e.preventDefault();
+  }
+});
+
+// ---- custom palette
+const KEY="colour-ref-custom-v1",MAX=10;
+let custom=[];try{custom=JSON.parse(localStorage.getItem(KEY))||[]}catch(_){}
+const tray=document.getElementById("tray"),trayB=document.getElementById("trayB");
+const saveCustom=()=>{try{localStorage.setItem(KEY,JSON.stringify(custom))}catch(_){}};
+function renderTray(fresh=[]){
+  document.getElementById("trayN").textContent=custom.length?custom.length+" / "+MAX:"";
+  trayB.innerHTML=custom.length?custom.map(([n,bg,fg],i)=>`<div class="slot" style="background:${bg};color:${fg};${fresh.includes(bg)?"":"animation:none"}">
+     <span class="nm">${n}</span>${hexBtn(bg)}<button class="x" data-rm="${i}" aria-label="Remove ${n}">×</button></div>`).join("")
+   :`<div class="tray-empty">Drag a strip here, or a palette's name to bring the lot. The + on a strip works too.</div>`;
+  FANS.custom={t:"Custom palette",c:custom};
+  tray.querySelector(".tray-f").style.display=custom.length?"":"none";
+}
+function addCustom(items){
+  const fresh=[];
+  items.forEach(it=>{if(custom.length<MAX&&!custom.some(c=>c[1].toUpperCase()===it[1].toUpperCase())){custom.push(it);fresh.push(it[1])}});
+  tray.classList.remove("min");
+  if(!fresh.length){toast(custom.length>=MAX?"Custom palette is full ("+MAX+")":"Already in your palette");return}
+  saveCustom();renderTray(fresh);toast("Added "+(fresh.length>1?fresh.length+" colours":items.find(i=>i[1]===fresh[0])[0]));
+}
+trayB.addEventListener("click",e=>{const x=e.target.closest("[data-rm]");if(!x)return;custom.splice(+x.dataset.rm,1);saveCustom();renderTray()});
+document.getElementById("trayH").addEventListener("click",()=>tray.classList.toggle("min"));
+document.getElementById("trayClr").addEventListener("click",()=>{custom=[];saveCustom();renderTray()});
+document.getElementById("trayCss").addEventListener("click",()=>copyText(cssVars("custom",custom.map(([n,bg])=>[n,bg])),"Copied CSS variables"));
+document.getElementById("trayFan").addEventListener("click",e=>{e.stopPropagation();if(custom.length)openFan("custom",tray)});
+
+document.addEventListener("dragstart",e=>{
+  const s=e.target.closest&&e.target.closest(".strip[draggable]"),l=e.target.closest&&e.target.closest(".lab[draggable]");
+  let items=null;
+  if(s)items=[[s.dataset.n,s.dataset.bg,s.dataset.fg]];
+  else if(l){const r=ROWBY[l.dataset.lab];items=r&&r.c.map(x=>[...x])}
+  if(!items)return;
+  e.dataTransfer.setData("application/x-colours",JSON.stringify(items));
+  e.dataTransfer.setData("text/plain",items.map(i=>i[1]).join(" "));
+  e.dataTransfer.effectAllowed="copy";
+  if(s){const g=document.createElement("div");g.style.cssText=`position:absolute;top:-999px;width:120px;height:120px;background:${s.dataset.bg};color:${s.dataset.fg};padding:12px;font:600 34px/1 var(--sans)`;g.textContent="Aa";document.body.appendChild(g);e.dataTransfer.setDragImage(g,20,20);setTimeout(()=>g.remove())}
+  document.body.classList.add("dragging");tray.classList.remove("min");
+});
+document.addEventListener("dragend",()=>{document.body.classList.remove("dragging");tray.classList.remove("over")});
+tray.addEventListener("dragover",e=>{e.preventDefault();e.dataTransfer.dropEffect="copy";tray.classList.add("over")});
+tray.addEventListener("dragleave",e=>{if(!tray.contains(e.relatedTarget))tray.classList.remove("over")});
+tray.addEventListener("drop",e=>{e.preventDefault();tray.classList.remove("over");document.body.classList.remove("dragging");
+  try{addCustom(JSON.parse(e.dataTransfer.getData("application/x-colours")))}catch(_){}});
+if(!custom.length)tray.classList.add("min");
+renderTray();
+</script>
+</body>
+</html>
