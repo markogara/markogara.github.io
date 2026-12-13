@@ -56,8 +56,12 @@ a:hover{text-decoration-color:var(--accent);color:var(--accent)}
 .copy .method{font-size:15px;line-height:1.65;color:var(--mute)}
 .copy .method a{color:var(--ink)}
 
-.plates{grid-column:1/13;margin-top:clamp(28px,4vw,56px);display:grid;gap:clamp(12px,1.6vw,24px);grid-template-columns:repeat(2,1fr)}
-.plates.n4{grid-template-columns:repeat(4,1fr)}
+.plates{grid-column:1/13;margin-top:clamp(28px,4vw,56px);display:grid;grid-template-columns:repeat(12,1fr);column-gap:var(--gut,24px);row-gap:clamp(32px,4.5vw,72px)}
+.plates figure{grid-column:span 5}
+.plates figure:not(.wide){grid-column:2/7;margin-right:clamp(8px,2.2vw,40px)}
+.plates figure:not(.wide)~figure:not(.wide){grid-column:7/12;margin-right:clamp(8px,2.2vw,40px)}
+.plates figure:not(.wide)~figure:not(.wide)~figure:not(.wide){grid-column:2/7;margin-right:clamp(8px,2.2vw,40px)}
+.plates figure:not(.wide)~figure:not(.wide)~figure:not(.wide)~figure:not(.wide){grid-column:7/12;margin-right:clamp(8px,2.2vw,40px)}
 .plates figure{min-width:0}
 .plates .wide{grid-column:1/-1}
 .plates .frame{background:var(--panel);overflow:hidden}
@@ -98,7 +102,8 @@ footer a{color:var(--ink)}
   .project .no{grid-column:1/13;margin-bottom:10px}
   .project .head{grid-column:1/13;margin-bottom:22px}
   .copy{grid-column:1/13}
-  .plates.n4{grid-template-columns:repeat(2,1fr)}
+  .plates{grid-template-columns:repeat(2,1fr);column-gap:clamp(16px,3vw,32px)}
+  .plates figure:not(.wide),.plates figure:not(.wide)~figure:not(.wide),.plates figure:not(.wide)~figure:not(.wide)~figure:not(.wide),.plates figure:not(.wide)~figure:not(.wide)~figure:not(.wide)~figure:not(.wide){grid-column:auto;margin-right:0}
   .divider h2,.divider p{grid-column:1/13}
   .about .body,.about .side{grid-column:1/13}
   .about .side{order:-1;border:0;padding:0 0 18px}
@@ -107,5 +112,6 @@ footer a{color:var(--ink)}
   body{font-size:16px}
   .nav{gap:16px}
   .plates:not(.n4){grid-template-columns:1fr}
+  .plates figure.wide{grid-column:1/-1}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
